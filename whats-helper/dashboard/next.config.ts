@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Worker API calls from Server Components
+  serverExternalPackages: [],
 };
 
 export default nextConfig;
