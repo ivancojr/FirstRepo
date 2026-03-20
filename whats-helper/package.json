@@ -1,0 +1,5 @@
+{
+  "name": "whats-helper",
+  "private": true,
+  "workspaces": ["worker", "dashboard"]
+}
