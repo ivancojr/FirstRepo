@@ -3,9 +3,17 @@ services:
     image: atendai/evolution-api:latest
     ports:
       - "8080:8080"
+    depends_on:
+      - postgres
     environment:
       - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY}
-      - DATABASE_ENABLED=false
+      - DATABASE_PROVIDER=postgresql
+      - DATABASE_CONNECTION_URI=postgresql://${DB_USER:-whats}:${DB_PASSWORD}@postgres:5432/evolution
+      - DATABASE_CONNECTION_CLIENT_NAME=evolution
+      - CACHE_REDIS_ENABLED=true
+      - CACHE_REDIS_URI=redis://redis:6379/1
+      - CACHE_REDIS_PREFIX_KEY=evolution
+      - CACHE_LOCAL_ENABLED=false
     volumes:
       - evolution_data:/evolution/store
     restart: unless-stopped
