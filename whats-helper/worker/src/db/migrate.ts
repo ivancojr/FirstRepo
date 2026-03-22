@@ -1,37 +1,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getPool } from './client.js';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export async function migrate(): Promise<void> {
-  const pool = getPool();
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) throw new Error('DATABASE_URL not set');
 
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS _migrations (
-      name TEXT PRIMARY KEY,
-      applied_at TIMESTAMPTZ DEFAULT NOW()
-    )
-  `);
+  // Use psql for migrations — it handles multi-statement SQL correctly
+  execFileSync('psql', [dbUrl, '-c', 'CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ DEFAULT NOW())'], { stdio: 'pipe' });
 
-  const migrationsDir = path.join(import.meta.dirname, 'migrations');
+  const migrationsDir = path.join(__dirname, 'migrations');
   const files = fs.readdirSync(migrationsDir).sort();
 
-  const { rows: applied } = await pool.query<{ name: string }>(
-    'SELECT name FROM _migrations ORDER BY name'
+  // Get applied migrations
+  const result = execFileSync('psql', [dbUrl, '-t', '-c', 'SELECT name FROM _migrations ORDER BY name'], { stdio: 'pipe' }).toString();
+  const appliedSet = new Set(
+    result.split('\n').map((s) => s.trim()).filter((s) => s.length > 0)
   );
-  const appliedSet = new Set(applied.map((r) => r.name));
 
   for (const file of files) {
     if (appliedSet.has(file)) continue;
-    const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf-8');
-    await pool.query('BEGIN');
+    const sqlFile = path.join(migrationsDir, file);
+
     try {
-      await pool.query(sql);
-      await pool.query('INSERT INTO _migrations (name) VALUES ($1)', [file]);
-      await pool.query('COMMIT');
+      execFileSync('psql', [dbUrl, '-f', sqlFile], { stdio: 'pipe' });
+      execFileSync('psql', [dbUrl, '-c', `INSERT INTO _migrations (name) VALUES ('${file}')`], { stdio: 'pipe' });
       console.log(`Migration applied: ${file}`);
     } catch (err) {
-      await pool.query('ROLLBACK');
-      throw err;
+      throw new Error(`Migration failed: ${file} — ${(err as Error).message}`);
     }
   }
 }

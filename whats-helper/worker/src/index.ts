@@ -19,10 +19,23 @@ import { metricsRoutes } from './routes/metrics.routes.js';
 import { settingsRoutes } from './routes/settings.routes.js';
 import { getSetting } from './services/settings.service.js';
 
+async function waitForDb(maxRetries = 15): Promise<void> {
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      await migrate();
+      await initDb();
+      return;
+    } catch (err) {
+      console.log(`Waiting for database... (attempt ${i + 1}/${maxRetries})`);
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+  throw new Error('Database not available after retries');
+}
+
 async function main() {
-  // Database
-  await initDb();
-  await migrate();
+  // Database — migrate first (creates vector extension), then register pgvector types
+  await waitForDb();
   console.log('Database ready');
 
   // Services

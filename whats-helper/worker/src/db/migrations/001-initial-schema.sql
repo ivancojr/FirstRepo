@@ -1,4 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "vector";
 
 -- Enums
@@ -12,7 +11,7 @@ CREATE TYPE ai_feedback AS ENUM ('approved', 'rejected');
 
 -- Contacts
 CREATE TABLE contacts (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   phone TEXT UNIQUE NOT NULL,
   name TEXT,
   push_name TEXT,
@@ -26,7 +25,7 @@ CREATE INDEX idx_contacts_phone ON contacts(phone);
 
 -- Conversations
 CREATE TABLE conversations (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   contact_id UUID REFERENCES contacts(id) ON DELETE CASCADE,
   group_id TEXT,
   type conversation_type NOT NULL DEFAULT 'direct',
@@ -45,7 +44,7 @@ CREATE INDEX idx_conversations_last_msg ON conversations(last_message_at DESC);
 
 -- Messages
 CREATE TABLE messages (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   conversation_id UUID NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
   wa_message_id TEXT UNIQUE,
   direction message_direction NOT NULL,
@@ -62,7 +61,7 @@ CREATE INDEX idx_messages_wa_id ON messages(wa_message_id);
 
 -- Knowledge Docs
 CREATE TABLE knowledge_docs (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
   content TEXT NOT NULL,
   source TEXT NOT NULL DEFAULT 'faq',
@@ -74,7 +73,7 @@ CREATE TABLE knowledge_docs (
 
 -- AI Response Log
 CREATE TABLE ai_response_log (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   message_id UUID REFERENCES messages(id) ON DELETE SET NULL,
   prompt TEXT,
   response TEXT NOT NULL,
