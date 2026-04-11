@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Brut Grotesque Black";
+  src: url("/fonts/BrutGrotesque-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Brut Grotesque Bold";
+  src: url("/fonts/BrutGrotesque-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Brut Grotesque Book";
+  src: url("/fonts/BrutGrotesque-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Brut Grotesque Regular";
+  src: url("/fonts/BrutGrotesque-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-offwhite: #F5F0EB;
+
+  --font-brut-black: "Brut Grotesque Black", sans-serif;
+  --font-brut-bold: "Brut Grotesque Bold", sans-serif;
+  --font-brut-book: "Brut Grotesque Book", sans-serif;
+  --font-brut-regular: "Brut Grotesque Regular", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-brut-book);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
