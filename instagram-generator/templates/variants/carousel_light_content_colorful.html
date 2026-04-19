@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: #FAFAFA;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .bg-number {
+    position: absolute;
+    top: 50%;
+    right: 60px;
+    transform: translateY(-50%);
+    font-size: 360px;
+    font-weight: 800;
+    color: rgba(0, 0, 0, 0.04);
+    line-height: 1;
+    z-index: 0;
+    user-select: none;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+  }
+  .content-title {
+    color: #111111;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .content-body {
+    color: #333333;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    max-width: 880px;
+  }
+  .content-body-notitle {
+    color: #333333;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    max-width: 880px;
+  }
+  .accent-bar {
+    width: 48px;
+    height: 4px;
+    background: #E94560;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #E5E5E5;
+    z-index: 5;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #E94560;
+    width: {{PROGRESS_PERCENT}}%;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-number">{{NUM}}</div>
+  <div class="container">
+    <div class="accent-bar"></div>
+    {{CONTENT_BLOCK}}
+  </div>
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+</body>
+</html>

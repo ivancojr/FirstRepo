@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: #FAFAFA;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+  }
+  .badge {
+    display: inline-block;
+    background: #E94560;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 4px;
+    align-self: flex-start;
+  }
+  .hook-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .hook-text {
+    color: #111111;
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .bottom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #E94560;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+  .handle {
+    color: #999999;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .swipe-hint {
+    margin-left: auto;
+    color: #BBBBBB;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swipe-hint .arrow {
+    font-size: 18px;
+  }
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #E5E5E5;
+    z-index: 5;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #E94560;
+    width: {{PROGRESS_PERCENT}}%;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">{{CATEGORY}}</div>
+    <div class="hook-area">
+      <div class="hook-text">{{TEXT}}</div>
+    </div>
+    <div class="bottom">
+      <div class="avatar">IC</div>
+      <div class="handle">@ivandamarfin</div>
+      <div class="swipe-hint">Arraste <span class="arrow">→</span></div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+</body>
+</html>

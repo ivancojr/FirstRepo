@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --padding-x: 72px;
+    --padding-y: 56px;
+    --brand-color: #FFFFFF;
+    --brand-size: 18px;
+    --brand-weight: 800;
+    --brand-tracking: 0.28em;
+    --title-color: #FFFFFF;
+    --title-size: 44px;
+    --title-weight: 700;
+    --title-line: 1.2;
+    --title-tracking: -0.015em;
+    --body-color: #D4D4D4;
+    --body-size: 38px;
+    --body-weight: 500;
+    --body-line: 1.5;
+    --body-tracking: -0.005em;
+    --body-notitle-color: #FFFFFF;
+    --body-notitle-size: 44px;
+    --body-notitle-weight: 600;
+    --body-notitle-line: 1.42;
+    --progress-track-color: rgba(255, 255, 255, 0.15);
+    --progress-fill-color: #FFFFFF;
+    --footer-name-color: #FFFFFF;
+    --footer-name-size: 15px;
+    --footer-name-weight: 600;
+    --footer-handle-color: #666666;
+    --footer-handle-size: 14px;
+    --footer-handle-weight: 500;
+    --footer-site-color: #666666;
+    --footer-site-size: 14px;
+    --footer-site-weight: 500;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: var(--padding-y) var(--padding-x);
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    color: var(--brand-color);
+    font-size: var(--brand-size);
+    font-weight: var(--brand-weight);
+    letter-spacing: var(--brand-tracking);
+    text-transform: uppercase;
+  }
+  .content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0;
+    max-width: 920px;
+  }
+  .content-title {
+    color: var(--title-color);
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+    line-height: var(--title-line);
+    letter-spacing: var(--title-tracking);
+    margin-bottom: 28px;
+  }
+  .content-body {
+    color: var(--body-color);
+    font-size: var(--body-size);
+    font-weight: var(--body-weight);
+    line-height: var(--body-line);
+    letter-spacing: var(--body-tracking);
+  }
+  .content-body-notitle {
+    color: var(--body-notitle-color);
+    font-size: var(--body-notitle-size);
+    font-weight: var(--body-notitle-weight);
+    line-height: var(--body-notitle-line);
+    letter-spacing: -0.015em;
+  }
+  .progress-track {
+    position: relative;
+    width: 200px;
+    height: 2px;
+    background: var(--progress-track-color);
+    align-self: flex-end;
+    margin-bottom: 28px;
+  }
+  .progress-dot {
+    position: absolute;
+    top: 50%;
+    left: {{PROGRESS_PERCENT}}%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background: var(--progress-fill-color);
+    border-radius: 50%;
+  }
+  .progress-line-filled {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    width: {{PROGRESS_PERCENT}}%;
+    background: var(--progress-fill-color);
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .footer-name {
+    color: var(--footer-name-color);
+    font-size: var(--footer-name-size);
+    font-weight: var(--footer-name-weight);
+  }
+  .footer-handle {
+    color: var(--footer-handle-color);
+    font-size: var(--footer-handle-size);
+    font-weight: var(--footer-handle-weight);
+  }
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .footer-site {
+    color: var(--footer-site-color);
+    font-size: var(--footer-site-size);
+    font-weight: var(--footer-site-weight);
+  }
+  .custom-text {
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand" data-editable="brand-text">MARFIN</div>
+    </div>
+    <div class="content-area">
+      {{CONTENT_BLOCK}}
+    </div>
+    <div class="footer">
+      <div class="footer-left">
+        <div class="footer-name" data-editable="author-name">Ivan Costa Jr</div>
+        <div class="footer-handle" data-editable="author-handle">@ivandamarfin</div>
+      </div>
+      <div class="footer-right">
+        <div class="progress-track">
+          <div class="progress-line-filled"></div>
+          <div class="progress-dot"></div>
+        </div>
+        <div class="footer-site" data-editable="site-url">marfin.co</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

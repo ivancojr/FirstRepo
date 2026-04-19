@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: #FAFAFA;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+  }
+  .avatar-large {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #E94560;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+  .cta-text {
+    color: #111111;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    max-width: 800px;
+  }
+  .handle-line {
+    color: #999999;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .site-line {
+    color: #AAAAAA;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 40px;
+  }
+  .product-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(233, 69, 96, 0.08);
+    border: 1px solid rgba(233, 69, 96, 0.25);
+    border-radius: 8px;
+    padding: 16px 32px;
+    color: #E94560;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .product-cta .arrow {
+    font-size: 20px;
+  }
+  .progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #E5E5E5;
+    z-index: 5;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #E94560;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="avatar-large">IC</div>
+    <div class="cta-text">{{CTA_TEXT}}</div>
+    <div class="handle-line">{{HANDLE}}</div>
+    <div class="site-line">marfin.co</div>
+    {{PRODUCT_BLOCK}}
+  </div>
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+</body>
+</html>
