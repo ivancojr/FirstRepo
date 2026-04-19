@@ -21,4 +21,12 @@ function tokenize(text) {
   return new Set(cleaned);
 }
 
-module.exports = { tokenize };
+function jaccard(setA, setB) {
+  if (setA.size === 0 && setB.size === 0) return 0;
+  let intersection = 0;
+  for (const x of setA) if (setB.has(x)) intersection++;
+  const union = setA.size + setB.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+}
+
+module.exports = { tokenize, jaccard };
