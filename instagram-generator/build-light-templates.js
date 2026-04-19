@@ -37,6 +37,9 @@ function buildLightTemplates() {
     ['carousel_dark_hook.html', 'carousel_light_hook.html'],
     ['carousel_dark_content.html', 'carousel_light_content.html'],
     ['carousel_dark_cta.html', 'carousel_light_cta.html'],
+    ['variants/carousel_dark_hook_v2.html', 'variants/carousel_light_hook_v2.html'],
+    ['variants/carousel_dark_content_v2.html', 'variants/carousel_light_content_v2.html'],
+    ['variants/carousel_dark_cta_v2.html', 'variants/carousel_light_cta_v2.html'],
   ];
 
   for (const [src, dst] of pairs) {

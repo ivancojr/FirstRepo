@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --padding-x: 72px;
+    --padding-y: 56px;
+    --brand-color: #0A0A0A;
+    --brand-size: 18px;
+    --brand-weight: 800;
+    --brand-tracking: 0.28em;
+    --cta-text-color: #0A0A0A;
+    --cta-text-size: 52px;
+    --cta-text-weight: 800;
+    --cta-text-line: 1.15;
+    --cta-text-tracking: -0.025em;
+    --cta-handle-color: #777777;
+    --cta-handle-size: 20px;
+    --cta-handle-weight: 600;
+    --cta-site-color: #AAAAAA;
+    --cta-site-size: 17px;
+    --cta-site-weight: 500;
+    --product-border-color: rgba(0, 0, 0, 0.2);
+    --product-text-color: #0A0A0A;
+    --product-size: 20px;
+    --product-weight: 700;
+    --footer-name-color: #0A0A0A;
+    --footer-name-size: 15px;
+    --footer-name-weight: 600;
+    --footer-handle-color: #999999;
+    --footer-handle-size: 14px;
+    --footer-handle-weight: 500;
+    --footer-site-color: #999999;
+    --footer-site-size: 14px;
+    --footer-site-weight: 500;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: var(--padding-y) var(--padding-x);
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    color: var(--brand-color);
+    font-size: var(--brand-size);
+    font-weight: var(--brand-weight);
+    letter-spacing: var(--brand-tracking);
+    text-transform: uppercase;
+  }
+  .cta-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .cta-text {
+    color: var(--cta-text-color);
+    font-size: var(--cta-text-size);
+    font-weight: var(--cta-text-weight);
+    line-height: var(--cta-text-line);
+    letter-spacing: var(--cta-text-tracking);
+    max-width: 800px;
+    margin-bottom: 20px;
+  }
+  .cta-handle {
+    color: var(--cta-handle-color);
+    font-size: var(--cta-handle-size);
+    font-weight: var(--cta-handle-weight);
+    letter-spacing: 0.02em;
+  }
+  .cta-site {
+    color: var(--cta-site-color);
+    font-size: var(--cta-site-size);
+    font-weight: var(--cta-site-weight);
+    letter-spacing: 0.02em;
+  }
+  .product-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--product-border-color);
+    border-radius: 8px;
+    padding: 18px 36px;
+    color: var(--product-text-color);
+    font-size: var(--product-size);
+    font-weight: var(--product-weight);
+    letter-spacing: 0.01em;
+    margin-top: 28px;
+  }
+  .product-cta .arrow {
+    font-size: 22px;
+    opacity: 0.6;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .footer-name {
+    color: var(--footer-name-color);
+    font-size: var(--footer-name-size);
+    font-weight: var(--footer-name-weight);
+  }
+  .footer-handle {
+    color: var(--footer-handle-color);
+    font-size: var(--footer-handle-size);
+    font-weight: var(--footer-handle-weight);
+  }
+  .footer-site {
+    color: var(--footer-site-color);
+    font-size: var(--footer-site-size);
+    font-weight: var(--footer-site-weight);
+  }
+  .custom-text {
+    color: #0A0A0A;
+    font-size: 24px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand" data-editable="brand-text">GO BEYOND. FEARLESS.</div>
+    </div>
+    <div class="cta-area">
+      <div class="cta-text">{{CTA_TEXT}}</div>
+      <div class="cta-handle">{{HANDLE}}</div>
+      <div class="cta-site" data-editable="cta-site">marfin.co</div>
+      {{PRODUCT_BLOCK}}
+    </div>
+    <div class="footer">
+      <div class="footer-left">
+        <div class="footer-name" data-editable="author-name">Ivan Cordeiro Jr</div>
+        <div class="footer-handle" data-editable="author-handle">@ivandamarfin</div>
+      </div>
+      <div class="footer-site" data-editable="site-url">marfin.co</div>
+    </div>
+  </div>
+
+
+</body></html>
