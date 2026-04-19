@@ -4,6 +4,8 @@ const state = {
   entries: [],
   selected: new Set(),
   currentIndex: null,
+  splitData: null,
+  splitFromSaved: false,
 };
 
 const els = {
@@ -30,6 +32,10 @@ const els = {
   saveEdit: document.getElementById('save-edit'),
   regenBtn: document.getElementById('regen-btn'),
   modalStatus: document.getElementById('modal-status'),
+  slidesCount: document.getElementById('slides-count'),
+  slidesSource: document.getElementById('slides-source'),
+  slidesEditor: document.getElementById('slides-editor'),
+  resplitBtn: document.getElementById('resplit-btn'),
 };
 
 async function api(path, options = {}) {
@@ -151,7 +157,7 @@ function renderGrid() {
   renderStats();
 }
 
-function openDetail(index) {
+async function openDetail(index) {
   const entry = state.entries.find((e) => e.index === index);
   if (!entry) return;
   state.currentIndex = index;
@@ -189,8 +195,246 @@ function openDetail(index) {
     els.metaUrl.textContent = '—';
   }
 
+  setActiveTab('text');
   els.modalStatus.textContent = '';
   els.modal.classList.remove('hidden');
+
+  await loadSplit(index);
+}
+
+function setActiveTab(tab) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('tab-text').classList.toggle('hidden', tab !== 'text');
+  document.getElementById('tab-slides').classList.toggle('hidden', tab !== 'slides');
+}
+
+async function loadSplit(index, { resplit = false } = {}) {
+  try {
+    const method = resplit ? 'DELETE' : 'GET';
+    const res = await fetch(`/api/carousels/${index}/split`, { method });
+    if (!res.ok) throw new Error(`split fetch failed: ${res.status}`);
+    const data = await res.json();
+    state.splitData = data.splitData;
+    state.splitFromSaved = data.fromSaved;
+    renderSlidesEditor();
+  } catch (err) {
+    els.slidesCount.textContent = '—';
+    els.slidesSource.textContent = 'erro';
+    clearChildren(els.slidesEditor);
+    const div = document.createElement('div');
+    div.style.color = '#E94560';
+    div.style.fontSize = '12px';
+    div.textContent = `Erro ao carregar split: ${err.message}`;
+    els.slidesEditor.appendChild(div);
+  }
+}
+
+function renderSlidesEditor() {
+  const split = state.splitData;
+  if (!split) {
+    els.slidesCount.textContent = '—';
+    return;
+  }
+  const total = 2 + (split.slides ? split.slides.length : 0);
+  els.slidesCount.textContent = String(total);
+  els.slidesSource.textContent = state.splitFromSaved ? 'salvo (manual)' : 'auto do texto';
+  els.slidesSource.classList.toggle('saved', state.splitFromSaved);
+
+  clearChildren(els.slidesEditor);
+
+  // Hook
+  els.slidesEditor.appendChild(buildHookCard(split));
+
+  // Content slides
+  (split.slides || []).forEach((slide, i) => {
+    els.slidesEditor.appendChild(buildContentCard(slide, i));
+  });
+
+  // Add-slide button
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-slide-btn';
+  addBtn.textContent = '+ Adicionar slide de conteúdo';
+  addBtn.addEventListener('click', () => {
+    if (!state.splitData.slides) state.splitData.slides = [];
+    state.splitData.slides.push({ num: String(state.splitData.slides.length + 1).padStart(2, '0'), title: null, body: 'Novo slide' });
+    renderSlidesEditor();
+  });
+  els.slidesEditor.appendChild(addBtn);
+
+  // CTA
+  els.slidesEditor.appendChild(buildCtaCard(split));
+}
+
+function buildHookCard(split) {
+  const card = document.createElement('div');
+  card.className = 'slide-card hook';
+
+  const header = document.createElement('div');
+  header.className = 'slide-card-header';
+  const label = document.createElement('div');
+  label.className = 'slide-card-label';
+  label.textContent = 'Slide 1 · Hook';
+  header.appendChild(label);
+  card.appendChild(header);
+
+  const catRow = document.createElement('div');
+  catRow.className = 'field-row';
+  const catLabel = document.createElement('span');
+  catLabel.className = 'field-mini-label';
+  catLabel.textContent = 'Categoria (topo direito)';
+  catRow.appendChild(catLabel);
+  const catInput = document.createElement('input');
+  catInput.type = 'text';
+  catInput.value = split.category || '';
+  catInput.addEventListener('input', (e) => { state.splitData.category = e.target.value; });
+  catRow.appendChild(catInput);
+  card.appendChild(catRow);
+
+  const hookRow = document.createElement('div');
+  hookRow.className = 'field-row';
+  const hookLabel = document.createElement('span');
+  hookLabel.className = 'field-mini-label';
+  hookLabel.textContent = 'Hook (frase grande)';
+  hookRow.appendChild(hookLabel);
+  const hookInput = document.createElement('textarea');
+  hookInput.rows = 2;
+  hookInput.value = split.hook || '';
+  hookInput.addEventListener('input', (e) => { state.splitData.hook = e.target.value; });
+  hookRow.appendChild(hookInput);
+  card.appendChild(hookRow);
+
+  return card;
+}
+
+function buildContentCard(slide, i) {
+  const card = document.createElement('div');
+  card.className = 'slide-card content';
+
+  const header = document.createElement('div');
+  header.className = 'slide-card-header';
+  const label = document.createElement('div');
+  label.className = 'slide-card-label';
+  label.textContent = `Slide ${i + 2} · Conteúdo`;
+  header.appendChild(label);
+
+  const actions = document.createElement('div');
+  actions.className = 'slide-card-actions';
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'slide-action';
+  upBtn.textContent = '↑';
+  upBtn.title = 'Mover pra cima';
+  upBtn.disabled = i === 0;
+  upBtn.addEventListener('click', () => moveSlide(i, -1));
+  actions.appendChild(upBtn);
+
+  const downBtn = document.createElement('button');
+  downBtn.className = 'slide-action';
+  downBtn.textContent = '↓';
+  downBtn.title = 'Mover pra baixo';
+  downBtn.disabled = i === (state.splitData.slides.length - 1);
+  downBtn.addEventListener('click', () => moveSlide(i, 1));
+  actions.appendChild(downBtn);
+
+  const removeBtn = document.createElement('button');
+  removeBtn.className = 'slide-action danger';
+  removeBtn.textContent = '×';
+  removeBtn.title = 'Remover slide';
+  removeBtn.addEventListener('click', () => {
+    state.splitData.slides.splice(i, 1);
+    renderSlidesEditor();
+  });
+  actions.appendChild(removeBtn);
+
+  header.appendChild(actions);
+  card.appendChild(header);
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'field-row';
+  const titleLabel = document.createElement('span');
+  titleLabel.className = 'field-mini-label';
+  titleLabel.textContent = 'Título (opcional)';
+  titleRow.appendChild(titleLabel);
+  const titleInput = document.createElement('input');
+  titleInput.type = 'text';
+  titleInput.value = slide.title || '';
+  titleInput.addEventListener('input', (e) => {
+    slide.title = e.target.value.trim() || null;
+  });
+  titleRow.appendChild(titleInput);
+  card.appendChild(titleRow);
+
+  const bodyRow = document.createElement('div');
+  bodyRow.className = 'field-row';
+  const bodyLabel = document.createElement('span');
+  bodyLabel.className = 'field-mini-label';
+  bodyLabel.textContent = 'Body';
+  bodyRow.appendChild(bodyLabel);
+  const bodyInput = document.createElement('textarea');
+  bodyInput.rows = 4;
+  bodyInput.value = slide.body || '';
+  bodyInput.addEventListener('input', (e) => { slide.body = e.target.value; });
+  bodyRow.appendChild(bodyInput);
+  card.appendChild(bodyRow);
+
+  return card;
+}
+
+function buildCtaCard(split) {
+  const card = document.createElement('div');
+  card.className = 'slide-card cta';
+
+  const header = document.createElement('div');
+  header.className = 'slide-card-header';
+  const label = document.createElement('div');
+  label.className = 'slide-card-label';
+  label.textContent = `Slide ${2 + (split.slides?.length || 0)} · CTA`;
+  header.appendChild(label);
+  card.appendChild(header);
+
+  const cta = split.cta || {};
+
+  const ctaRow = document.createElement('div');
+  ctaRow.className = 'field-row';
+  const ctaLabel = document.createElement('span');
+  ctaLabel.className = 'field-mini-label';
+  ctaLabel.textContent = 'Frase de CTA';
+  ctaRow.appendChild(ctaLabel);
+  const ctaInput = document.createElement('input');
+  ctaInput.type = 'text';
+  ctaInput.value = cta.text || '';
+  ctaInput.addEventListener('input', (e) => {
+    if (!state.splitData.cta) state.splitData.cta = {};
+    state.splitData.cta.text = e.target.value;
+  });
+  ctaRow.appendChild(ctaInput);
+  card.appendChild(ctaRow);
+
+  const handleRow = document.createElement('div');
+  handleRow.className = 'field-row';
+  const handleLabel = document.createElement('span');
+  handleLabel.className = 'field-mini-label';
+  handleLabel.textContent = 'Handle';
+  handleRow.appendChild(handleLabel);
+  const handleInput = document.createElement('input');
+  handleInput.type = 'text';
+  handleInput.value = cta.handle || '';
+  handleInput.addEventListener('input', (e) => {
+    if (!state.splitData.cta) state.splitData.cta = {};
+    state.splitData.cta.handle = e.target.value;
+  });
+  handleRow.appendChild(handleInput);
+  card.appendChild(handleRow);
+
+  return card;
+}
+
+function moveSlide(i, delta) {
+  const arr = state.splitData.slides;
+  const j = i + delta;
+  if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  renderSlidesEditor();
 }
 
 function closeDetail() {
@@ -223,6 +467,19 @@ async function saveCurrent() {
     if (idx >= 0) {
       state.entries[idx] = { ...state.entries[idx], ...result.entry };
     }
+
+    // Also save splitData if user has been editing slides
+    if (state.splitData) {
+      const splitRes = await api(`/api/carousels/${state.currentIndex}/split`, {
+        method: 'PATCH',
+        body: JSON.stringify({ splitData: state.splitData }),
+      });
+      if (idx >= 0) state.entries[idx] = { ...state.entries[idx], ...splitRes.entry };
+      state.splitFromSaved = true;
+      els.slidesSource.textContent = 'salvo (manual)';
+      els.slidesSource.classList.add('saved');
+    }
+
     els.modalStatus.textContent = 'salvo';
     renderGrid();
     return result;
@@ -328,6 +585,27 @@ els.saveEdit.addEventListener('click', () => {
 
 els.regenBtn.addEventListener('click', () => {
   regenerateCurrent();
+});
+
+document.querySelectorAll('.tab').forEach((t) => {
+  t.addEventListener('click', () => setActiveTab(t.dataset.tab));
+});
+
+els.resplitBtn.addEventListener('click', async () => {
+  if (state.currentIndex == null) return;
+  if (!confirm('Descartar edições manuais e re-dividir do texto atual?')) return;
+  // First save any text edits so re-split uses them
+  try {
+    await api(`/api/carousels/${state.currentIndex}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ linkedin_post: els.editPost.value }),
+    });
+  } catch (err) {
+    els.modalStatus.textContent = `erro ao salvar texto: ${err.message}`;
+    return;
+  }
+  await loadSplit(state.currentIndex, { resplit: true });
+  els.modalStatus.textContent = 're-dividido do texto';
 });
 
 load();

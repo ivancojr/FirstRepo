@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const puppeteer = require('puppeteer');
+const { splitPost } = require('../split-post.js');
 
 const ROOT = path.join(__dirname, '..');
 const TEMPLATES_DIR = path.join(ROOT, 'templates');
@@ -187,6 +188,56 @@ app.post('/api/carousels/:index/regenerate', (req, res) => {
     }
     const enriched = enrichEntry(entry, idx, batchDir);
     res.json({ index: idx, entry: enriched, log: result.stdout });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/carousels/:index/split', (req, res) => {
+  try {
+    const idx = parseInt(req.params.index, 10);
+    const entries = readCarousels();
+    if (idx < 0 || idx >= entries.length) {
+      return res.status(404).json({ error: 'Index out of range' });
+    }
+    const entry = entries[idx];
+    const splitData = entry.splitData || splitPost(entry.linkedin_post, 9);
+    res.json({ index: idx, splitData, fromSaved: !!entry.splitData });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.patch('/api/carousels/:index/split', (req, res) => {
+  try {
+    const idx = parseInt(req.params.index, 10);
+    const { splitData } = req.body;
+    if (!splitData || typeof splitData !== 'object') {
+      return res.status(400).json({ error: 'splitData object required' });
+    }
+    const entries = readCarousels();
+    if (idx < 0 || idx >= entries.length) {
+      return res.status(404).json({ error: 'Index out of range' });
+    }
+    entries[idx].splitData = splitData;
+    writeCarousels(entries);
+    res.json({ index: idx, entry: entries[idx] });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/carousels/:index/split', (req, res) => {
+  try {
+    const idx = parseInt(req.params.index, 10);
+    const entries = readCarousels();
+    if (idx < 0 || idx >= entries.length) {
+      return res.status(404).json({ error: 'Index out of range' });
+    }
+    delete entries[idx].splitData;
+    writeCarousels(entries);
+    const splitData = splitPost(entries[idx].linkedin_post, 9);
+    res.json({ index: idx, splitData, fromSaved: false });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

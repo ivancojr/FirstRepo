@@ -39,10 +39,25 @@
         </section>
 
         <section class="edit-column">
-          <label>
-            <span class="field-label">Texto do post</span>
-            <textarea id="edit-post" rows="14"></textarea>
-          </label>
+          <div class="tabs">
+            <button class="tab active" data-tab="text">Texto</button>
+            <button class="tab" data-tab="slides">Slides <span id="slides-count" class="tab-count">—</span></button>
+          </div>
+
+          <div id="tab-text" class="tab-panel">
+            <label>
+              <span class="field-label">Texto do post</span>
+              <textarea id="edit-post" rows="14"></textarea>
+            </label>
+          </div>
+
+          <div id="tab-slides" class="tab-panel hidden">
+            <div class="slides-toolbar">
+              <span id="slides-source" class="source-indicator">—</span>
+              <button id="resplit-btn" class="btn-ghost btn-sm" title="Descarta edição manual e re-divide do texto atual">Ressincronizar do texto</button>
+            </div>
+            <div id="slides-editor" class="slides-editor"></div>
+          </div>
 
           <div class="row">
             <label>

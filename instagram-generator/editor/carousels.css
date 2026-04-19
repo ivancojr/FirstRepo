@@ -372,6 +372,192 @@
   align-self: flex-start;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #2A2A2A;
+  margin-bottom: 12px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: #888888;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: inherit;
+}
+
+.tab:hover {
+  color: #E5E5E5;
+}
+
+.tab.active {
+  color: #FFFFFF;
+  border-bottom-color: #10B981;
+}
+
+.tab-count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  background: #2A2A2A;
+  color: #BBBBBB;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.tab-panel.hidden {
+  display: none;
+}
+
+/* Slides editor */
+.slides-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.source-indicator {
+  font-size: 11px;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.source-indicator.saved {
+  color: #10B981;
+}
+
+.slides-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.slide-card {
+  background: #0F0F0F;
+  border: 1px solid #2A2A2A;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slide-card.hook {
+  border-left: 3px solid #10B981;
+}
+
+.slide-card.content {
+  border-left: 3px solid #77B5FE;
+}
+
+.slide-card.cta {
+  border-left: 3px solid #E94560;
+}
+
+.slide-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slide-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.slide-card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.slide-action {
+  background: transparent;
+  border: 1px solid #2A2A2A;
+  color: #888888;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.slide-action:hover {
+  color: #E5E5E5;
+  border-color: #444444;
+}
+
+.slide-action.danger:hover {
+  color: #E94560;
+  border-color: #E94560;
+}
+
+.slide-card textarea,
+.slide-card input {
+  background: #0A0A0A;
+  border: 1px solid #2A2A2A;
+  color: #E5E5E5;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  width: 100%;
+  resize: vertical;
+  outline: none;
+}
+
+.slide-card textarea:focus,
+.slide-card input:focus {
+  border-color: #555555;
+}
+
+.slide-card .field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slide-card .field-mini-label {
+  font-size: 10px;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.add-slide-btn {
+  background: transparent;
+  border: 1px dashed #444444;
+  color: #888888;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.add-slide-btn:hover {
+  color: #E5E5E5;
+  border-color: #666666;
+}
+
 @media (max-width: 900px) {
   .modal-body {
     grid-template-columns: 1fr;
