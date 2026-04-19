@@ -127,6 +127,45 @@ function assignThemes(posts) {
   return posts.map((p, i) => ({ ...p, theme: i % 2 === 0 ? 'dark' : 'light' }));
 }
 
+function truncatePreview(text, maxChars = 400) {
+  if (text.length <= maxChars) return text;
+  return text.substring(0, maxChars) + '...';
+}
+
+function buildReport(entries, stats) {
+  const lines = [];
+  lines.push('# Top 50 Posts — Carrosséis', '');
+  lines.push(`**Gerado em:** ${stats.generatedAt}`);
+  lines.push(`**Dataset:** ${stats.datasetFile}`, '');
+  lines.push('## Estatísticas', '');
+  lines.push(`- Total no dataset: ${stats.totalRaw}`);
+  lines.push(`- Após filtros: ${stats.afterFilter}`);
+  lines.push(`- Após dedup: ${stats.afterDedup}`);
+  lines.push(`- Selecionados: ${stats.selected}`);
+  lines.push(`- Distribuição de tema: ${stats.darkCount} dark · ${stats.lightCount} light`);
+  const productList = Object.entries(stats.productCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, n]) => `${name} (${n})`)
+    .join(', ');
+  lines.push(`- Produtos mencionados: ${productList || '_nenhum_'}`, '');
+  lines.push('---', '');
+
+  for (const e of entries) {
+    lines.push(`### #${e.rank} · Score ${e.engagementScore} · ${e.theme} · ${e.dateISO}`, '');
+    lines.push(`**Engagement:** ${e.likes} likes · ${e.comments} comments · ${e.shares} shares`);
+    const prods = e.mentionedProducts.length > 0 ? e.mentionedProducts.join(', ') : '_nenhum_';
+    lines.push(`**Produtos mencionados:** ${prods}`);
+    lines.push(`**URL:** ${e.linkedinUrl}`, '');
+    const preview = truncatePreview(e.content);
+    for (const line of preview.split('\n')) {
+      lines.push(`> ${line}`);
+    }
+    lines.push('', '---', '');
+  }
+
+  return lines.join('\n');
+}
+
 module.exports = {
   tokenize,
   jaccard,
@@ -136,4 +175,5 @@ module.exports = {
   filterPost,
   scoreEngagement,
   assignThemes,
+  buildReport,
 };

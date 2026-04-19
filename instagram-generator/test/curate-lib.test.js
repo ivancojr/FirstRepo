@@ -209,3 +209,61 @@ test('assignThemes alternates dark (index 0,2,...) and light (1,3,...)', () => {
   const out = assignThemes(input);
   assert.deepEqual(out.map((p) => p.theme), ['dark', 'light', 'dark', 'light']);
 });
+
+const { buildReport } = require('../curate-lib.js');
+
+test('buildReport produces markdown with stats header and one entry per post', () => {
+  const entries = [
+    {
+      rank: 1, theme: 'dark', dateISO: '2026-03-14', engagementScore: 65,
+      likes: 47, comments: 9, shares: 0,
+      content: 'Conteúdo do primeiro post. '.repeat(20),
+      mentionedProducts: ['Marfin'],
+      linkedinUrl: 'https://ln/1',
+    },
+    {
+      rank: 2, theme: 'light', dateISO: '2026-03-20', engagementScore: 33,
+      likes: 9, comments: 1, shares: 0,
+      content: 'Segundo post aqui. '.repeat(15),
+      mentionedProducts: [],
+      linkedinUrl: 'https://ln/2',
+    },
+  ];
+  const stats = {
+    datasetFile: 'mini.json',
+    generatedAt: '2026-04-19',
+    totalRaw: 100, afterFilter: 60, afterDedup: 40, selected: 2,
+    darkCount: 1, lightCount: 1,
+    productCounts: { Marfin: 1 },
+  };
+  const md = buildReport(entries, stats);
+  assert.ok(md.startsWith('# Top 50 Posts'));
+  assert.ok(md.includes('Total no dataset: 100'));
+  assert.ok(md.includes('Após filtros'));
+  assert.ok(md.includes('Após dedup'));
+  assert.ok(md.includes('Selecionados: 2'));
+  assert.ok(md.includes('1 dark · 1 light'));
+  assert.ok(md.includes('### #1 · Score 65 · dark · 2026-03-14'));
+  assert.ok(md.includes('### #2 · Score 33 · light · 2026-03-20'));
+  assert.ok(md.includes('**Produtos mencionados:** Marfin'));
+  assert.ok(md.includes('**Produtos mencionados:** _nenhum_'));
+  assert.ok(md.includes('https://ln/1'));
+});
+
+test('buildReport truncates long post content to ~400 chars with ellipsis', () => {
+  const longContent = 'a'.repeat(1000);
+  const entries = [{
+    rank: 1, theme: 'dark', dateISO: '2026-03-14', engagementScore: 10,
+    likes: 10, comments: 0, shares: 0,
+    content: longContent, mentionedProducts: [], linkedinUrl: '',
+  }];
+  const stats = {
+    datasetFile: 'x', generatedAt: 'y',
+    totalRaw: 1, afterFilter: 1, afterDedup: 1, selected: 1,
+    darkCount: 1, lightCount: 0, productCounts: {},
+  };
+  const md = buildReport(entries, stats);
+  const match = md.match(/> (a+)/);
+  assert.ok(match, 'should include quoted body');
+  assert.ok(match[1].length <= 410, `expected <=410, got ${match[1].length}`);
+});
