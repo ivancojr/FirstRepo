@@ -63,3 +63,46 @@ test('jaccard returns 1/3 for sets sharing 1 of 3 union elements', () => {
 test('jaccard returns 0 for two empty sets (avoid NaN)', () => {
   assert.equal(jaccard(new Set(), new Set()), 0);
 });
+
+const { dedupeByJaccard } = require('../curate-lib.js');
+
+test('dedupeByJaccard keeps unique posts', () => {
+  const posts = [
+    { id: '1', content: 'growth marketing linkedin estratégia' },
+    { id: '2', content: 'contratação demissão gestão time' },
+    { id: '3', content: 'produto startup venture builder' },
+  ];
+  const result = dedupeByJaccard(posts, 0.55);
+  assert.equal(result.length, 3);
+  assert.deepEqual(result.map((p) => p.id), ['1', '2', '3']);
+});
+
+test('dedupeByJaccard drops near-duplicates, keeping first encountered', () => {
+  const posts = [
+    { id: '1', content: 'lançamos o WordzAI novo hub de conteúdo para linkedin com ia generativa' },
+    { id: '2', content: 'o novo WordzAI é um hub de conteúdo para linkedin com ia' },
+    { id: '3', content: 'totalmente diferente sobre finanças pessoais e planejamento' },
+  ];
+  const result = dedupeByJaccard(posts, 0.55);
+  const ids = result.map((p) => p.id).sort();
+  assert.deepEqual(ids, ['1', '3']);
+});
+
+test('dedupeByJaccard respects threshold (lower threshold drops more)', () => {
+  const posts = [
+    { id: '1', content: 'growth marketing linkedin estratégia conteúdo viral' },
+    { id: '2', content: 'linkedin estratégia conteúdo marketing diferente cenário' },
+  ];
+  assert.equal(dedupeByJaccard(posts, 0.1).length, 1);
+  assert.equal(dedupeByJaccard(posts, 0.9).length, 2);
+});
+
+test('dedupeByJaccard preserves input order for survivors', () => {
+  const posts = [
+    { id: 'a', content: 'growth linkedin estratégia' },
+    { id: 'b', content: 'produto startup venture' },
+    { id: 'c', content: 'growth linkedin estratégia conteúdo viral mesma pegada' },
+  ];
+  const result = dedupeByJaccard(posts, 0.5);
+  assert.deepEqual(result.map((p) => p.id), ['a', 'b']);
+});

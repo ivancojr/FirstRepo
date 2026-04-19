@@ -3,7 +3,7 @@ const STOPWORDS_PT = new Set([
   'uma', 'os', 'no', 'se', 'na', 'por', 'mais', 'as', 'dos', 'como', 'mas',
   'ao', 'ele', 'das', 'à', 'seu', 'sua', 'ou', 'quando', 'muito', 'nos',
   'já', 'eu', 'também', 'só', 'pelo', 'pela', 'até', 'isso', 'ela', 'entre',
-  'depois', 'sem', 'mesmo', 'aos', 'seus', 'quem', 'nas', 'me', 'esse',
+  'depois', 'sem', 'mesmo', 'mesma', 'aos', 'seus', 'quem', 'nas', 'me', 'esse',
   'eles', 'você', 'essa', 'num', 'nem', 'suas', 'meu', 'às', 'minha',
   'numa', 'pelos', 'elas', 'qual', 'nós', 'lhe', 'deles', 'essas', 'esses',
   'pelas', 'este', 'dele', 'tu', 'te', 'vocês', 'vos', 'lhes', 'meus',
@@ -29,4 +29,24 @@ function jaccard(setA, setB) {
   return union === 0 ? 0 : intersection / union;
 }
 
-module.exports = { tokenize, jaccard };
+function dedupeByJaccard(posts, threshold = 0.55) {
+  const accepted = [];
+  const acceptedTokens = [];
+  for (const post of posts) {
+    const tokens = tokenize(post.content);
+    let isDup = false;
+    for (const tks of acceptedTokens) {
+      if (jaccard(tokens, tks) >= threshold) {
+        isDup = true;
+        break;
+      }
+    }
+    if (!isDup) {
+      accepted.push(post);
+      acceptedTokens.push(tokens);
+    }
+  }
+  return accepted;
+}
+
+module.exports = { tokenize, jaccard, dedupeByJaccard };
