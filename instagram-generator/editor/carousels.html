@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carousels Gallery</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="carousels.css">
+</head>
+<body class="gallery-body">
+  <header class="gallery-toolbar">
+    <div class="gallery-toolbar-left">
+      <h1>Top 50 Carousels</h1>
+      <span id="stats" class="gallery-stats">—</span>
+    </div>
+    <div class="gallery-toolbar-right">
+      <button id="select-all" class="btn-ghost">Selecionar todos</button>
+      <button id="select-none" class="btn-ghost">Limpar</button>
+      <button id="export-btn" class="btn-primary">Exportar selecionados</button>
+    </div>
+  </header>
+
+  <main id="grid" class="gallery-grid">
+    <div class="loading">Carregando...</div>
+  </main>
+
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-content modal-large">
+      <header class="modal-header">
+        <div>
+          <h3 id="detail-title">—</h3>
+          <div id="detail-subtitle" class="subtitle">—</div>
+        </div>
+        <button id="close-modal" class="btn-ghost">Fechar</button>
+      </header>
+
+      <div class="modal-body">
+        <section class="slides-column">
+          <div id="slides-preview" class="slides-preview"></div>
+        </section>
+
+        <section class="edit-column">
+          <label>
+            <span class="field-label">Texto do post</span>
+            <textarea id="edit-post" rows="14"></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              <span class="field-label">Tema</span>
+              <select id="edit-theme">
+                <option value="dark">dark</option>
+                <option value="light">light</option>
+              </select>
+            </label>
+
+            <label>
+              <span class="field-label">Data</span>
+              <input id="edit-date" type="text" placeholder="YYYY-MM-DD" />
+            </label>
+          </div>
+
+          <fieldset class="cta-fieldset">
+            <legend>Product CTA</legend>
+            <div class="row">
+              <label>
+                <span class="field-label">Nome</span>
+                <input id="cta-name" type="text" placeholder="Ex: Rankz" />
+              </label>
+              <label>
+                <span class="field-label">URL</span>
+                <input id="cta-url" type="text" placeholder="Ex: rankz.marfin.co" />
+              </label>
+            </div>
+            <button id="clear-cta" class="btn-ghost btn-sm">Remover CTA</button>
+          </fieldset>
+
+          <div class="meta-box">
+            <div><strong>Score:</strong> <span id="meta-score">—</span></div>
+            <div><strong>Engagement:</strong> <span id="meta-engagement">—</span></div>
+            <div><strong>Produtos mencionados:</strong> <span id="meta-products">—</span></div>
+            <div><strong>URL:</strong> <a id="meta-url" href="#" target="_blank">—</a></div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="save-edit" class="btn-primary">Salvar alterações</button>
+            <button id="regen-btn" class="btn-secondary">Salvar e regenerar</button>
+            <span id="modal-status" class="status-text"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="carousels.js"></script>
+</body>
+</html>
