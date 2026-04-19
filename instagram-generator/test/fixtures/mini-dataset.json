@@ -1,0 +1,56 @@
+[
+  {
+    "id": "p1",
+    "content": "Growth marketing no LinkedIn exige consistência. Escolha um canal e aprenda a dominar por 90 dias antes de expandir. A maioria falha por tentar fazer tudo ao mesmo tempo. Aqui vai meu aprendizado dos últimos anos construindo audiência orgânica no LinkedIn. Primeiro: ninguém liga pra sua empresa, só pra resultado direto. Segundo: post viral não paga boleto. Terceiro: consistência bate genialidade toda vez.",
+    "linkedinUrl": "https://ln/p1",
+    "author": { "publicIdentifier": "ivancordeirojunior" },
+    "engagement": { "likes": 300, "comments": 50, "shares": 20 },
+    "postedAt": { "date": "2026-03-01T10:00:00.000Z" },
+    "postImages": []
+  },
+  {
+    "id": "p2",
+    "content": "Growth marketing no Linkedin exige muita consistência. Escolha UM canal e foque por 90 dias antes de expandir pra outros. A maioria das pessoas falha por tentar fazer tudo ao mesmo tempo. Esse é meu aprendizado dos ultimos anos construindo audiência organica. Primeiro: ninguém se importa com sua empresa, só com o resultado que ela entrega. Segundo: post viral não paga a conta. Terceiro: consistência vence genialidade sempre.",
+    "linkedinUrl": "https://ln/p2",
+    "author": { "publicIdentifier": "ivancordeirojunior" },
+    "engagement": { "likes": 200, "comments": 30, "shares": 5 },
+    "postedAt": { "date": "2026-03-02T10:00:00.000Z" },
+    "postImages": []
+  },
+  {
+    "id": "p3",
+    "content": "Contratei 7 agentes de IA esse mês e são meio burros. Precisam de muita supervisão e erram o tempo todo. Mas quando entendem o escopo, são absurdamente rápidos e baratos. Tanto que agora o gargalo virou o controle de qualidade, não mais a execução. O mundo do trabalho está virando uma maluquice. A Marfin está no meio dessa transformação desde 2020. Quem ainda não testou agentes de IA no seu negócio vai ficar para trás muito antes do que imagina.",
+    "linkedinUrl": "https://ln/p3",
+    "author": { "publicIdentifier": "ivancordeirojunior" },
+    "engagement": { "likes": 400, "comments": 80, "shares": 15 },
+    "postedAt": { "date": "2026-03-03T10:00:00.000Z" },
+    "postImages": []
+  },
+  {
+    "id": "p4_short",
+    "content": "Lançamento em breve 🚀",
+    "linkedinUrl": "https://ln/p4",
+    "author": { "publicIdentifier": "ivancordeirojunior" },
+    "engagement": { "likes": 50, "comments": 5, "shares": 0 },
+    "postedAt": { "date": "2026-03-04T10:00:00.000Z" },
+    "postImages": []
+  },
+  {
+    "id": "p5_otheruser",
+    "content": "Esse é um post longo o suficiente para passar o filtro de tamanho mínimo de quatrocentos caracteres mas foi escrito por outro usuário e portanto deveria ser descartado pelo filtro de autor. A ideia aqui é garantir que a curadoria não pegue posts que não são do Ivan mesmo que apareçam no dataset por qualquer motivo estranho. Isso pode acontecer em raros casos onde o scraping pegou engajamento cruzado.",
+    "linkedinUrl": "https://ln/p5",
+    "author": { "publicIdentifier": "outroperfil" },
+    "engagement": { "likes": 1000, "comments": 200, "shares": 50 },
+    "postedAt": { "date": "2026-03-05T10:00:00.000Z" },
+    "postImages": []
+  },
+  {
+    "id": "p6",
+    "content": "Produtividade real vem de remover fricção, não de adicionar ferramentas. A cada trimestre eu reviso meu stack e deleto metade. Últimos cortes: dois apps de task management, um CRM, três Chrome extensions. Menos opções igual a mais foco. O WordzAI substituiu minha agência de copy em janeiro. Isso já pagou o ano inteiro de assinatura. Simplicidade não é preguiça, é estratégia. Quem tem menos decide mais rápido.",
+    "linkedinUrl": "https://ln/p6",
+    "author": { "publicIdentifier": "ivancordeirojunior" },
+    "engagement": { "likes": 150, "comments": 20, "shares": 8 },
+    "postedAt": { "date": "2026-03-06T10:00:00.000Z" },
+    "postImages": []
+  }
+]
