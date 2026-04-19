@@ -90,4 +90,50 @@ function detectProducts(text) {
     .map(([name]) => name);
 }
 
-module.exports = { tokenize, jaccard, dedupeByJaccard, detectProducts };
+function normalizePost(raw) {
+  const postedAt = raw.postedAt?.date ?? null;
+  const dateISO = postedAt ? postedAt.substring(0, 10) : null;
+  return {
+    id: raw.id,
+    content: raw.content ?? '',
+    likes: raw.engagement?.likes ?? 0,
+    comments: raw.engagement?.comments ?? 0,
+    shares: raw.engagement?.shares ?? 0,
+    postedAt,
+    dateISO,
+    linkedinUrl: raw.linkedinUrl ?? null,
+    authorId: raw.author?.publicIdentifier ?? null,
+    hasImages: Array.isArray(raw.postImages) && raw.postImages.length > 0,
+  };
+}
+
+const REPOST_PREFIXES = [/^repost:\s/i, /^reposted\b/i];
+
+function filterPost(post, { minChars = 400, authorId = 'ivancordeirojunior' } = {}) {
+  if (!post.content || typeof post.content !== 'string') return false;
+  if (post.content.length < minChars) return false;
+  if (post.authorId !== authorId) return false;
+  for (const re of REPOST_PREFIXES) {
+    if (re.test(post.content)) return false;
+  }
+  return true;
+}
+
+function scoreEngagement({ likes = 0, comments = 0, shares = 0 }) {
+  return likes + 2 * comments + 3 * shares;
+}
+
+function assignThemes(posts) {
+  return posts.map((p, i) => ({ ...p, theme: i % 2 === 0 ? 'dark' : 'light' }));
+}
+
+module.exports = {
+  tokenize,
+  jaccard,
+  dedupeByJaccard,
+  detectProducts,
+  normalizePost,
+  filterPost,
+  scoreEngagement,
+  assignThemes,
+};

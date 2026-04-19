@@ -136,3 +136,76 @@ test('detectProducts returns Marfin and handles multi-word "Design as a Service"
   assert.ok(result.includes('Marfin'));
   assert.ok(result.includes('Design as a Service'));
 });
+
+const {
+  normalizePost,
+  filterPost,
+  scoreEngagement,
+  assignThemes,
+} = require('../curate-lib.js');
+
+test('normalizePost extracts fields with sensible defaults', () => {
+  const raw = {
+    id: '123',
+    content: 'texto',
+    linkedinUrl: 'https://ln/1',
+    author: { publicIdentifier: 'ivancordeirojunior' },
+    engagement: { likes: 10, comments: 3, shares: 1 },
+    postedAt: { date: '2026-03-14T14:20:20.536Z' },
+    postImages: [{}, {}],
+  };
+  const norm = normalizePost(raw);
+  assert.equal(norm.id, '123');
+  assert.equal(norm.content, 'texto');
+  assert.equal(norm.likes, 10);
+  assert.equal(norm.comments, 3);
+  assert.equal(norm.shares, 1);
+  assert.equal(norm.postedAt, '2026-03-14T14:20:20.536Z');
+  assert.equal(norm.dateISO, '2026-03-14');
+  assert.equal(norm.authorId, 'ivancordeirojunior');
+  assert.equal(norm.hasImages, true);
+  assert.equal(norm.linkedinUrl, 'https://ln/1');
+});
+
+test('normalizePost fills missing engagement with zeros', () => {
+  const norm = normalizePost({ id: 'x', content: 't', author: {}, postedAt: {} });
+  assert.equal(norm.likes, 0);
+  assert.equal(norm.comments, 0);
+  assert.equal(norm.shares, 0);
+  assert.equal(norm.hasImages, false);
+  assert.equal(norm.dateISO, null);
+});
+
+test('filterPost rejects short content', () => {
+  const short = normalizePost({ id: 'x', content: 'oi', author: { publicIdentifier: 'ivancordeirojunior' }, postedAt: {} });
+  assert.equal(filterPost(short, { minChars: 400 }), false);
+});
+
+test('filterPost rejects posts from other authors', () => {
+  const long = 'a'.repeat(500);
+  const post = normalizePost({ id: 'x', content: long, author: { publicIdentifier: 'alguemoutro' }, postedAt: {} });
+  assert.equal(filterPost(post, { minChars: 400 }), false);
+});
+
+test('filterPost accepts well-formed long posts from the author', () => {
+  const long = 'a'.repeat(500);
+  const post = normalizePost({ id: 'x', content: long, author: { publicIdentifier: 'ivancordeirojunior' }, postedAt: {} });
+  assert.equal(filterPost(post, { minChars: 400 }), true);
+});
+
+test('filterPost rejects reposts by textual prefix', () => {
+  const content = 'repost: ' + 'a'.repeat(500);
+  const post = normalizePost({ id: 'x', content, author: { publicIdentifier: 'ivancordeirojunior' }, postedAt: {} });
+  assert.equal(filterPost(post, { minChars: 400 }), false);
+});
+
+test('scoreEngagement applies weights 1/2/3', () => {
+  assert.equal(scoreEngagement({ likes: 10, comments: 3, shares: 1 }), 10 + 6 + 3);
+  assert.equal(scoreEngagement({ likes: 0, comments: 0, shares: 0 }), 0);
+});
+
+test('assignThemes alternates dark (index 0,2,...) and light (1,3,...)', () => {
+  const input = [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }];
+  const out = assignThemes(input);
+  assert.deepEqual(out.map((p) => p.theme), ['dark', 'light', 'dark', 'light']);
+});
