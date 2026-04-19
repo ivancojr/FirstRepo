@@ -49,4 +49,45 @@ function dedupeByJaccard(posts, threshold = 0.55) {
   return accepted;
 }
 
-module.exports = { tokenize, jaccard, dedupeByJaccard };
+// Longer names first so Wordz does not shadow WordzAI.
+const PRODUCTS = [
+  'WordzAI',
+  'Design as a Service',
+  'Wordz',
+  'Rankz',
+  'Postz',
+  'Statz',
+  'Emily',
+  'Marfin',
+];
+
+function detectProducts(text) {
+  if (!text || typeof text !== 'string') return [];
+  const found = new Map(); // name -> first-match index
+  for (const name of PRODUCTS) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    const re = new RegExp(`\\b${escaped}\\b`, 'i');
+    const match = text.match(re);
+    if (match) {
+      const idx = match.index;
+      let overlaps = false;
+      for (const [otherName, otherIdx] of found.entries()) {
+        if (otherIdx === idx && otherName.toLowerCase().includes(name.toLowerCase())) {
+          overlaps = true;
+          break;
+        }
+        const otherEnd = otherIdx + otherName.length;
+        if (idx >= otherIdx && idx < otherEnd) {
+          overlaps = true;
+          break;
+        }
+      }
+      if (!overlaps) found.set(name, idx);
+    }
+  }
+  return [...found.entries()]
+    .sort((a, b) => a[1] - b[1])
+    .map(([name]) => name);
+}
+
+module.exports = { tokenize, jaccard, dedupeByJaccard, detectProducts };

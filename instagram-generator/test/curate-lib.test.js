@@ -106,3 +106,33 @@ test('dedupeByJaccard preserves input order for survivors', () => {
   const result = dedupeByJaccard(posts, 0.5);
   assert.deepEqual(result.map((p) => p.id), ['a', 'b']);
 });
+
+const { detectProducts } = require('../curate-lib.js');
+
+test('detectProducts returns empty array when no product mentioned', () => {
+  assert.deepEqual(detectProducts('Post sobre liderança e time sem menção a produtos.'), []);
+});
+
+test('detectProducts picks up WordzAI case-insensitively', () => {
+  assert.deepEqual(detectProducts('o novo wordzai me deu os dados do linkedin'), ['WordzAI']);
+});
+
+test('detectProducts does not double-count WordzAI and Wordz on same token', () => {
+  assert.deepEqual(detectProducts('WordzAI é top'), ['WordzAI']);
+});
+
+test('detectProducts finds multiple distinct products in order of first appearance', () => {
+  const text = 'No Rankz eu vejo SEO, no Postz agendo posts, e o Wordz escreve tudo.';
+  assert.deepEqual(detectProducts(text), ['Rankz', 'Postz', 'Wordz']);
+});
+
+test('detectProducts matches word boundaries (not substrings inside other words)', () => {
+  assert.deepEqual(detectProducts('fui para WordzCity ontem'), []);
+});
+
+test('detectProducts returns Marfin and handles multi-word "Design as a Service"', () => {
+  const text = 'A Marfin tem nosso Design as a Service desde 2020.';
+  const result = detectProducts(text);
+  assert.ok(result.includes('Marfin'));
+  assert.ok(result.includes('Design as a Service'));
+});
