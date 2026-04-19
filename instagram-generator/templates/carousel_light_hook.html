@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --padding-x: 72px;
+    --padding-y: 56px;
+    --brand-color: #0A0A0A;
+    --brand-size: 18px;
+    --brand-weight: 800;
+    --brand-tracking: 0.28em;
+    --category-color: #AAAAAA;
+    --category-size: 13px;
+    --category-weight: 600;
+    --category-tracking: 0.15em;
+    --hook-color: #0A0A0A;
+    --hook-size: 62px;
+    --hook-weight: 800;
+    --hook-line: 1.12;
+    --hook-tracking: -0.025em;
+    --footer-name-color: #0A0A0A;
+    --footer-name-size: 15px;
+    --footer-name-weight: 600;
+    --footer-handle-color: #999999;
+    --footer-handle-size: 14px;
+    --footer-handle-weight: 500;
+    --footer-site-color: #999999;
+    --footer-site-size: 14px;
+    --footer-site-weight: 500;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+  }
+  body {
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    position: relative;
+  }
+  .container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: var(--padding-y) var(--padding-x);
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    color: var(--brand-color);
+    font-size: var(--brand-size);
+    font-weight: var(--brand-weight);
+    letter-spacing: var(--brand-tracking);
+    text-transform: uppercase;
+  }
+  .category-tag {
+    color: var(--category-color);
+    font-size: var(--category-size);
+    font-weight: var(--category-weight);
+    letter-spacing: var(--category-tracking);
+    text-transform: uppercase;
+  }
+  .hook-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+  }
+  .hook-text {
+    color: var(--hook-color);
+    font-size: var(--hook-size);
+    font-weight: var(--hook-weight);
+    line-height: var(--hook-line);
+    letter-spacing: var(--hook-tracking);
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .footer-name {
+    color: var(--footer-name-color);
+    font-size: var(--footer-name-size);
+    font-weight: var(--footer-name-weight);
+  }
+  .footer-handle {
+    color: var(--footer-handle-color);
+    font-size: var(--footer-handle-size);
+    font-weight: var(--footer-handle-weight);
+  }
+  .footer-right { text-align: right; }
+  .footer-site {
+    color: var(--footer-site-color);
+    font-size: var(--footer-site-size);
+    font-weight: var(--footer-site-weight);
+  }
+  .custom-text {
+    color: #0A0A0A;
+    font-size: 24px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand" data-editable="brand-text">MARFIN</div>
+      <div class="category-tag">{{CATEGORY}}</div>
+    </div>
+    <div class="hook-area">
+      <div class="hook-text">{{TEXT}}</div>
+    </div>
+    <div class="footer">
+      <div class="footer-left">
+        <div class="footer-name" data-editable="author-name">Ivan Costa Jr</div>
+        <div class="footer-handle" data-editable="author-handle">@ivandamarfin</div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-site" data-editable="site-url">marfin.co</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
